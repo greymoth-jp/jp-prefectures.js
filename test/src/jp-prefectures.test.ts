@@ -52,3 +52,12 @@ test("prefectureAreas", () => {
 test("prefectureCapitals", () => {
   expect(prefectureCapitals()).toContain(data[13].capital);
 });
+
+test("愛知県 enName is aichi", () => {
+  expect(findByName("愛知県")?.enName).toBe("aichi");
+});
+
+test("enName is unique for every prefecture", () => {
+  const enNames = prefectureEnNames();
+  expect(new Set(enNames).size).toBe(enNames.length);
+});
